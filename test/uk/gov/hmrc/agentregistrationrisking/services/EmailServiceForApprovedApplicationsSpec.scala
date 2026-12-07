@@ -47,7 +47,7 @@ extends ISpec:
   private def expectedSuccessEmail(application: ApplicationForRisking): SendEmailRequest =
     val data = application.applicationData
     SendEmailRequest(
-      to = Seq(data.agentDetails.agentEmailAddress),
+      to = Seq(data.applicantContactDetails.applicantEmailAddress),
       templateId = EmailTemplateId.RegistrationSuccess,
       parameters = Map(
         "agentName" -> data.applicantContactDetails.applicantName.value,

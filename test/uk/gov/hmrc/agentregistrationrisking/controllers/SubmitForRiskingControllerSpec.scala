@@ -60,7 +60,7 @@ extends ControllerSpec:
     val individualForRiskingSubmitted2: IndividualForRisking = td.individual2
 
     EmailStubs.stubSendEmail(SendEmailRequest(
-      to = Seq(submitRequest.applicationData.agentDetails.agentEmailAddress),
+      to = Seq(submitRequest.applicationData.applicantContactDetails.applicantEmailAddress),
       templateId = EmailTemplateId.SubmissionConfirmation,
       parameters = Map(
         "agentName" -> submitRequest.applicationData.applicantContactDetails.applicantName.value,
@@ -121,7 +121,7 @@ extends ControllerSpec:
     val individualForRiskingReSubmitted2: IndividualForRisking = td.individual2.copy(isResubmission = true)
 
     EmailStubs.stubSendEmail(SendEmailRequest(
-      to = Seq(resubmissionRequest.applicationData.agentDetails.agentEmailAddress),
+      to = Seq(resubmissionRequest.applicationData.applicantContactDetails.applicantEmailAddress),
       templateId = EmailTemplateId.SubmissionConfirmation,
       parameters = Map(
         "agentName" -> resubmissionRequest.applicationData.applicantContactDetails.applicantName.value,
@@ -179,7 +179,7 @@ extends ControllerSpec:
     val individualForRiskingReSubmitted2: IndividualForRisking = td.individual2.copy(isResubmission = true)
 
     EmailStubs.stubSendEmail(SendEmailRequest(
-      to = Seq(entityApprovedRequest.applicationData.agentDetails.agentEmailAddress),
+      to = Seq(entityApprovedRequest.applicationData.applicantContactDetails.applicantEmailAddress),
       templateId = EmailTemplateId.SubmissionConfirmation,
       parameters = Map(
         "agentName" -> entityApprovedRequest.applicationData.applicantContactDetails.applicantName.value,
@@ -232,7 +232,7 @@ extends ControllerSpec:
     val applicationForRiskingReSubmitted: ApplicationForRisking = td.application.copy(isResubmission = true)
 
     EmailStubs.stubSendEmail(SendEmailRequest(
-      to = Seq(resubmissionRequest.applicationData.agentDetails.agentEmailAddress),
+      to = Seq(resubmissionRequest.applicationData.applicantContactDetails.applicantEmailAddress),
       templateId = EmailTemplateId.SubmissionConfirmation,
       parameters = Map(
         "agentName" -> resubmissionRequest.applicationData.applicantContactDetails.applicantName.value,

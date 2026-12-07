@@ -77,7 +77,7 @@ extends RequestAwareLogging:
     val agentApplication: ApplicationData = application.applicationData
     val agentDetails: AgentDetailsData = agentApplication.agentDetails
     SendEmailRequest(
-      to = Seq(agentDetails.agentEmailAddress),
+      to = Seq(agentApplication.applicantContactDetails.applicantEmailAddress),
       templateId = emailTemplateId,
       parameters = Map(
         "agentName" -> agentApplication.applicantContactDetails.applicantName.value,
