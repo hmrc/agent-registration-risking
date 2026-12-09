@@ -17,7 +17,7 @@
 package uk.gov.hmrc.agentregistration.shared
 
 import play.api.libs.json.Format
-import uk.gov.hmrc.agentregistration.shared.util.JsonFormatsFactory
+import uk.gov.hmrc.common.shared.util.JsonFormatsFactory
 
 import java.util.UUID
 import javax.inject.Singleton

@@ -19,7 +19,7 @@ package uk.gov.hmrc.agentregistration.shared.dataintegrity
 import uk.gov.hmrc.agentregistration.shared.risking.RiskingOutcomeApplication
 import uk.gov.hmrc.agentregistration.shared.*
 import uk.gov.hmrc.agentregistration.shared.individual.IndividualProvidedDetails
-import uk.gov.hmrc.agentregistration.shared.util.SafeEquals.*
+import uk.gov.hmrc.common.shared.util.SafeEquals.*
 
 import java.time.Instant
 

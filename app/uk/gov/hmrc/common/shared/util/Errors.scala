@@ -14,10 +14,10 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.agentriskingbackend.shared.util
+package uk.gov.hmrc.common.shared.util
 
 import play.api.http.Status
-import uk.gov.hmrc.agentriskingbackend.shared.util.SafeEquals.===
+import uk.gov.hmrc.common.shared.util.SafeEquals.===
 import uk.gov.hmrc.http.HttpErrorFunctions
 import uk.gov.hmrc.http.HttpResponse
 import uk.gov.hmrc.http.InternalServerException

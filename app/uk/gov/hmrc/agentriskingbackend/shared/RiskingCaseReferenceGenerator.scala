@@ -16,7 +16,7 @@
 
 package uk.gov.hmrc.agentriskingbackend.shared
 
-import uk.gov.hmrc.agentriskingbackend.shared.util.ReferenceGenerator.generateReference
+import uk.gov.hmrc.common.shared.util.ReferenceGenerator.generateReference
 
 import javax.inject.Singleton
 

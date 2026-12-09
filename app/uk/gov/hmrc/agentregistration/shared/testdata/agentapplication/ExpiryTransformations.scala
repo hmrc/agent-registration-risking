@@ -24,7 +24,7 @@ import uk.gov.hmrc.agentregistration.shared.testdata.agentapplication.DataIntegr
 import uk.gov.hmrc.agentregistration.shared.testdata.agentapplication.TdAgentApplicationTime.daysToSubmitApplication
 import uk.gov.hmrc.agentregistration.shared.testdata.agentapplication.TdAgentApplicationTime.expiryReminderPeriod
 import uk.gov.hmrc.agentregistration.shared.testdata.agentapplication.TdAgentApplicationTime.postExpiryGracePeriod
-import uk.gov.hmrc.agentregistration.shared.util.SafeEquals.*
+import uk.gov.hmrc.common.shared.util.SafeEquals.*
 
 /** Makes any application fixture overdue, expired or due for deletion, or any of those with its emails sent:
   * {{{

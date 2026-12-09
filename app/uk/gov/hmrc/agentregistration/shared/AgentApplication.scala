@@ -28,8 +28,8 @@ import uk.gov.hmrc.agentregistration.shared.lists.NumberOfPartners
 import uk.gov.hmrc.agentregistration.shared.risking.EntityFix._3.AmlsFix
 import uk.gov.hmrc.agentregistration.shared.risking.RiskingOutcomeApplication
 import uk.gov.hmrc.agentregistration.shared.risking.RiskingOutcomeEntity
-import uk.gov.hmrc.agentregistration.shared.util.DisjointUnions
-import uk.gov.hmrc.agentregistration.shared.util.Errors.getOrThrowExpectedDataMissing
+import uk.gov.hmrc.common.shared.util.DisjointUnions
+import uk.gov.hmrc.common.shared.util.Errors.getOrThrowExpectedDataMissing
 import uk.gov.hmrc.auth.core.retrieve.Credentials
 
 import java.time.Clock

@@ -20,7 +20,7 @@ import play.api.libs.json.Format
 import play.api.libs.json.Json
 import play.api.libs.json.JsonConfiguration
 import play.api.libs.json.OFormat
-import uk.gov.hmrc.agentriskingbackend.shared.util.JsonConfig
+import uk.gov.hmrc.common.shared.util.JsonConfig
 import uk.gov.hmrc.agentriskingbackend.shared.util.DateFormats
 import uk.gov.hmrc.auth.core.retrieve.Credentials
 

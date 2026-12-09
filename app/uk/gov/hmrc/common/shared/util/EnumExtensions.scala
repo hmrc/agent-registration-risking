@@ -14,14 +14,8 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.agentregistration.shared.util
+package uk.gov.hmrc.common.shared.util
 
-object HyphenTool:
-
-  /** Converts a CamelCase string to a hyphen-separated string Example: "SoleTrader" -> "sole-trader"
-    */
-  private[util] def camelCaseToHyphenated(input: String): String = {
-    input.replaceAll("([A-Z])", "-$1")
-      .toLowerCase
-      .stripPrefix("-")
-  }
+object EnumExtensions:
+  extension [E <: reflect.Enum](eenum: E)
+    def toStringHyphenated: String = HyphenTool.camelCaseToHyphenated(eenum.toString)
