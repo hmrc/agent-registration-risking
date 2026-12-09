@@ -20,13 +20,6 @@ import uk.gov.hmrc.agentriskingbackend.shared.Arn
 import uk.gov.hmrc.agentriskingbackend.shared.InternalUserId
 import uk.gov.hmrc.agentriskingbackend.shared.LinkId
 import uk.gov.hmrc.agentriskingbackend.shared.RiskingCaseReference
-import uk.gov.hmrc.agentriskingbackend.shared.GroupId
-import uk.gov.hmrc.agentriskingbackend.shared.Nino
-import uk.gov.hmrc.agentriskingbackend.shared.PersonReference
-import uk.gov.hmrc.agentriskingbackend.shared.SaUtr
-import uk.gov.hmrc.agentriskingbackend.shared.individual.IndividualProvidedDetailsId
-import uk.gov.hmrc.auth.core.ConfidenceLevel
-import uk.gov.hmrc.auth.core.retrieve.Credentials
 
 trait TdBase { dependencies: (TdTime) =>
 
@@ -34,24 +27,5 @@ trait TdBase { dependencies: (TdTime) =>
   def linkId: LinkId = LinkId("link-id-12345")
   def riskingCaseReference: RiskingCaseReference = RiskingCaseReference("RISREF123")
   def arn: Arn = Arn("TARN0000001")
-
-  def individualProvidedDetailsId: IndividualProvidedDetailsId = IndividualProvidedDetailsId("test-individual-provided-details-id")
-
-  def personReference: PersonReference = PersonReference("1234567890")
-
-  def credentials: Credentials = Credentials(
-    providerId = "cred-id-12345",
-    providerType = "GovernmentGateway"
-  )
-
-  def confidenceLevel250: ConfidenceLevel = ConfidenceLevel.L250
-
-  def confidenceLevel50: ConfidenceLevel = ConfidenceLevel.L50
-
-  def nino: Nino = Nino("AB123456C")
-
-  def saUtr: SaUtr = SaUtr("1234567895")
-
-  def groupId: GroupId = GroupId("group-id-12345")
 
 }
