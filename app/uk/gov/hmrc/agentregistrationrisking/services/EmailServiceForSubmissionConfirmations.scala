@@ -17,7 +17,6 @@
 package uk.gov.hmrc.agentregistrationrisking.services
 
 import play.api.mvc.RequestHeader
-import uk.gov.hmrc.agentregistration.shared.risking.submitforrisking.AgentDetailsData
 import uk.gov.hmrc.agentregistration.shared.risking.submitforrisking.ApplicationData
 import uk.gov.hmrc.agentregistrationrisking.config.AppConfig
 import uk.gov.hmrc.agentregistrationrisking.connectors.EmailConnector
@@ -46,9 +45,8 @@ extends RequestAwareLogging:
 
   private def makeSendEmailRequest(application: ApplicationForRisking): SendEmailRequest =
     val agentApplication: ApplicationData = application.applicationData
-    val agentDetails: AgentDetailsData = agentApplication.agentDetails
     SendEmailRequest(
-      to = Seq(agentDetails.agentEmailAddress),
+      to = Seq(agentApplication.applicantContactDetails.applicantEmailAddress),
       templateId = emailTemplateId,
       parameters = Map(
         "agentName" -> agentApplication.applicantContactDetails.applicantName.value,

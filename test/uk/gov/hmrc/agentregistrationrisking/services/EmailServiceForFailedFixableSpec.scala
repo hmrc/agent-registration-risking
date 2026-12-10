@@ -58,7 +58,7 @@ extends ISpec:
   private def expectedApplicantEmail(application: ApplicationForRisking): SendEmailRequest =
     val data = application.applicationData
     SendEmailRequest(
-      to = Seq(data.agentDetails.agentEmailAddress),
+      to = Seq(data.applicantContactDetails.applicantEmailAddress),
       templateId = EmailTemplateId.ApplicationNonFixableFailure,
       parameters = Map(
         "agentName" -> data.applicantContactDetails.applicantName.value,

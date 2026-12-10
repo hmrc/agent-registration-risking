@@ -123,7 +123,7 @@ extends RequestAwareLogging:
   private def makeSendEmailRequest(application: ApplicationForRisking): SendEmailRequest =
     val applicationData = application.applicationData
     SendEmailRequest(
-      to = Seq(applicationData.agentDetails.agentEmailAddress),
+      to = Seq(applicationData.applicantContactDetails.applicantEmailAddress),
       templateId = emailTemplateId,
       parameters = Map(
         "agentName" -> applicationData.applicantContactDetails.applicantName.value,
