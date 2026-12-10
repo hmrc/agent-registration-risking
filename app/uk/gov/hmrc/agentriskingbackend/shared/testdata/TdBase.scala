@@ -24,6 +24,7 @@ import uk.gov.hmrc.agentriskingbackend.shared.GroupId
 import uk.gov.hmrc.agentriskingbackend.shared.Nino
 import uk.gov.hmrc.agentriskingbackend.shared.PersonReference
 import uk.gov.hmrc.agentriskingbackend.shared.SaUtr
+import uk.gov.hmrc.agentriskingbackend.shared.TelephoneNumber
 import uk.gov.hmrc.agentriskingbackend.shared.individual.IndividualProvidedDetailsId
 import uk.gov.hmrc.auth.core.ConfidenceLevel
 import uk.gov.hmrc.auth.core.retrieve.Credentials
@@ -53,5 +54,7 @@ trait TdBase { dependencies: (TdTime) =>
   def saUtr: SaUtr = SaUtr("1234567895")
 
   def groupId: GroupId = GroupId("group-id-12345")
+
+  def telephoneNumber: TelephoneNumber = TelephoneNumber("(+44) 10794554342")
 
 }
