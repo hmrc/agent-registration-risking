@@ -58,6 +58,14 @@ object BusinessType:
 
     val values: Seq[Partnership] = SealedObjects.all[Partnership]
 
+  type IsNotSoleTrader =
+    Partnership.GeneralPartnership.type |
+      Partnership.LimitedLiabilityPartnership.type |
+      Partnership.LimitedPartnership.type |
+      Partnership.ScottishLimitedPartnership.type |
+      Partnership.ScottishPartnership.type |
+      LimitedCompany.type
+
   given Format[BusinessType] = JsonFormatsFactory.makeSealedObjectFormat[BusinessType]
   given PathBindable[BusinessType] = PathBindableFactory.makeSealedObjectPathBindable[BusinessType]
   given PathBindable[BusinessType.Partnership] = PathBindableFactory.makeSealedObjectPathBindable[BusinessType.Partnership]
