@@ -19,9 +19,9 @@ package uk.gov.hmrc.agentregistration.shared.lists
 import play.api.libs.json.Format
 import play.api.libs.json.Json
 import play.api.libs.json.JsonConfiguration
-import uk.gov.hmrc.agentregistration.shared.util.Errors.getOrThrowExpectedDataMissing
-import uk.gov.hmrc.agentregistration.shared.util.JsonConfig
-import uk.gov.hmrc.agentregistration.shared.util.SafeEquals.===
+import uk.gov.hmrc.common.shared.util.Errors.getOrThrowExpectedDataMissing
+import uk.gov.hmrc.common.shared.util.JsonConfig
+import uk.gov.hmrc.common.shared.util.SafeEquals.===
 
 sealed trait NumberOfIndividuals
 

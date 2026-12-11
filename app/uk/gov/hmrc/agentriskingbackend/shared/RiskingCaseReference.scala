@@ -18,8 +18,8 @@ package uk.gov.hmrc.agentriskingbackend.shared
 
 import play.api.libs.json.Format
 import play.api.mvc.PathBindable
-import uk.gov.hmrc.agentriskingbackend.shared.util.JsonFormatsFactory
-import uk.gov.hmrc.agentriskingbackend.shared.util.ValueClassBinder
+import uk.gov.hmrc.common.shared.util.JsonFormatsFactory
+import uk.gov.hmrc.common.shared.util.ValueClassBinder
 
 /** Risking Case Reference used by Minerva as a unique identifier, equivalent of applicationReference used in registration risking
   */

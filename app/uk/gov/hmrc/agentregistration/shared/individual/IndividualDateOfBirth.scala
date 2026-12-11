@@ -17,7 +17,7 @@
 package uk.gov.hmrc.agentregistration.shared.individual
 
 import play.api.libs.json.*
-import uk.gov.hmrc.agentregistration.shared.util.JsonConfig
+import uk.gov.hmrc.common.shared.util.JsonConfig
 
 import java.time.LocalDate
 import scala.annotation.nowarn

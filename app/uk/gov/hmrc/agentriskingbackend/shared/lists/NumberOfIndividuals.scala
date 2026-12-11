@@ -21,9 +21,9 @@ import play.api.libs.json.Json
 import play.api.libs.json.JsonConfiguration
 import uk.gov.hmrc.agentriskingbackend.shared.companieshouse.Crn
 import uk.gov.hmrc.agentriskingbackend.shared.companieshouse.CompanyNameOnCompaniesHouse
-import uk.gov.hmrc.agentriskingbackend.shared.util.Errors.getOrThrowExpectedDataMissing
-import uk.gov.hmrc.agentriskingbackend.shared.util.JsonConfig
-import uk.gov.hmrc.agentriskingbackend.shared.util.SafeEquals.===
+import uk.gov.hmrc.common.shared.util.Errors.getOrThrowExpectedDataMissing
+import uk.gov.hmrc.common.shared.util.JsonConfig
+import uk.gov.hmrc.common.shared.util.SafeEquals.===
 
 sealed trait NumberOfIndividuals
 

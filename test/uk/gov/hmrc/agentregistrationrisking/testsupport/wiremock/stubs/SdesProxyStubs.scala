@@ -25,7 +25,7 @@ import play.api.libs.json.Json
 import uk.gov.hmrc.agentregistrationrisking.model.sdes.AvailableFile
 import uk.gov.hmrc.agentregistrationrisking.model.sdes.NotifySdesFileReadyRequest
 import uk.gov.hmrc.agentregistrationrisking.testsupport.wiremock.StubMaker
-import uk.gov.hmrc.agentregistration.shared.util.SafeEquals.===
+import uk.gov.hmrc.common.shared.util.SafeEquals.===
 
 object SdesProxyStubs:
 

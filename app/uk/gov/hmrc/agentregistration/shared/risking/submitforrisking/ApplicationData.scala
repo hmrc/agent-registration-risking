@@ -20,7 +20,7 @@ import uk.gov.hmrc.agentregistration.shared.*
 import uk.gov.hmrc.auth.core.retrieve.Credentials
 import play.api.libs.json.Json
 import play.api.libs.json.OFormat
-import uk.gov.hmrc.agentregistration.shared.util.Errors.getOrThrowExpectedDataMissing
+import uk.gov.hmrc.common.shared.util.Errors.getOrThrowExpectedDataMissing
 
 final case class ApplicationData(
   applicationReference: ApplicationReference,

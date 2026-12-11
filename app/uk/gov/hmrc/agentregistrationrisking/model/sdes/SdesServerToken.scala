@@ -17,7 +17,7 @@
 package uk.gov.hmrc.agentregistrationrisking.model.sdes
 
 import play.api.libs.json.Format
-import uk.gov.hmrc.agentregistration.shared.util.JsonFormatsFactory
+import uk.gov.hmrc.common.shared.util.JsonFormatsFactory
 
 final case class SdesServerToken(value: String)
 

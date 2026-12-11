@@ -14,11 +14,11 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.agentregistration.shared.util
+package uk.gov.hmrc.common.shared.util
 
 import play.api.libs.json.*
-import play.api.mvc.PathBindable
 import play.api.mvc.QueryStringBindable
+import play.api.mvc.PathBindable
 
 import scala.reflect.TypeTest
 

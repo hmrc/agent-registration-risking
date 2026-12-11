@@ -31,7 +31,7 @@ import uk.gov.hmrc.agentregistrationrisking.testsupport.testdata.TdApplicationFo
 import uk.gov.hmrc.agentregistrationrisking.testsupport.testdata.TdIndividualForRisking
 import uk.gov.hmrc.agentregistrationrisking.testsupport.testdata.TdRisking
 import uk.gov.hmrc.agentregistrationrisking.testsupport.wiremock.stubs.EmailStubs
-import uk.gov.hmrc.agentregistration.shared.util.SafeEquals.===
+import uk.gov.hmrc.common.shared.util.SafeEquals.===
 
 class EmailServiceForFailedFixableSpec
 extends ISpec:

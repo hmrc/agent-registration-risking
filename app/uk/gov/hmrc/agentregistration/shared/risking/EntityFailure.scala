@@ -16,7 +16,7 @@
 
 package uk.gov.hmrc.agentregistration.shared.risking
 
-import uk.gov.hmrc.agentregistration.shared.util.DisjointUnions
+import uk.gov.hmrc.common.shared.util.DisjointUnions
 
 import scala.annotation.nowarn
 

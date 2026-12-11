@@ -25,7 +25,7 @@ import play.api.libs.json.Reads
 import uk.gov.hmrc.agentregistration.shared.risking.RiskingOutcomeApplication.Approved
 import uk.gov.hmrc.agentregistration.shared.risking.RiskingOutcomeApplication.FailedFixable
 import uk.gov.hmrc.agentregistration.shared.risking.RiskingOutcomeApplication.FailedNonFixable
-import uk.gov.hmrc.agentregistration.shared.util.JsonConfig
+import uk.gov.hmrc.common.shared.util.JsonConfig
 import uk.gov.hmrc.agentregistration.shared.util.RestDateFormats
 
 import java.time.Instant

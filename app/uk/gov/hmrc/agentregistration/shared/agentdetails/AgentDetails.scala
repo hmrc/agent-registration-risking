@@ -18,7 +18,7 @@ package uk.gov.hmrc.agentregistration.shared.agentdetails
 
 import play.api.libs.json.Format
 import play.api.libs.json.Json
-import uk.gov.hmrc.agentregistration.shared.util.Errors.*
+import uk.gov.hmrc.common.shared.util.Errors.*
 
 final case class AgentDetails(
   businessName: AgentBusinessName,
