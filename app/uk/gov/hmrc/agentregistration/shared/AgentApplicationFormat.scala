@@ -22,7 +22,7 @@ import play.api.libs.json.JsonConfiguration
 import play.api.libs.json.OFormat
 import uk.gov.hmrc.agentregistration.shared.risking.RiskingOutcomeApplication
 import uk.gov.hmrc.agentregistration.shared.risking.RiskingOutcomeApplicationFormats
-import uk.gov.hmrc.agentregistration.shared.util.JsonConfig
+import uk.gov.hmrc.common.shared.util.JsonConfig
 import uk.gov.hmrc.agentregistration.shared.util.RestDateFormats
 import uk.gov.hmrc.auth.core.retrieve.Credentials
 

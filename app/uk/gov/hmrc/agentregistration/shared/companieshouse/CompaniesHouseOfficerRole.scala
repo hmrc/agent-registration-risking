@@ -18,7 +18,7 @@ package uk.gov.hmrc.agentregistration.shared.companieshouse
 
 import play.api.libs.json.*
 import uk.gov.hmrc.agentregistration.shared.*
-import uk.gov.hmrc.agentregistration.shared.util.SafeEquals.===
+import uk.gov.hmrc.common.shared.util.SafeEquals.===
 
 enum CompaniesHouseOfficerRole(val role: String):
 

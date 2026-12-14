@@ -18,8 +18,8 @@ package uk.gov.hmrc.agentriskingbackend.shared
 
 import play.api.libs.json.Format
 import play.api.mvc.PathBindable
-import uk.gov.hmrc.agentriskingbackend.shared.util.JsonFormatsFactory
-import uk.gov.hmrc.agentriskingbackend.shared.util.ValueClassBinder
+import uk.gov.hmrc.common.shared.util.JsonFormatsFactory
+import uk.gov.hmrc.common.shared.util.ValueClassBinder
 
 import java.util.UUID
 import javax.inject.Singleton

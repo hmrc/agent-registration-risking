@@ -17,8 +17,8 @@
 package uk.gov.hmrc.agentregistration.shared
 
 import play.api.libs.json.Format
-import uk.gov.hmrc.agentregistration.shared.util.JsonFormatsFactory
-import uk.gov.hmrc.agentregistration.shared.util.SafeEquals.===
+import uk.gov.hmrc.common.shared.util.JsonFormatsFactory
+import uk.gov.hmrc.common.shared.util.SafeEquals.===
 
 enum ApplicationState:
 

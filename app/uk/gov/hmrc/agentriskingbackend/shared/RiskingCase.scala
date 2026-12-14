@@ -22,8 +22,8 @@ import uk.gov.hmrc.agentriskingbackend.shared.lists.FiveOrLess
 import uk.gov.hmrc.agentriskingbackend.shared.lists.NumberOfCompaniesHouseOfficers
 import uk.gov.hmrc.agentriskingbackend.shared.lists.NumberOfIndividuals
 import uk.gov.hmrc.agentriskingbackend.shared.lists.NumberOfPartners
-import uk.gov.hmrc.agentriskingbackend.shared.util.DisjointUnions
-import uk.gov.hmrc.agentriskingbackend.shared.util.Errors.getOrThrowExpectedDataMissing
+import uk.gov.hmrc.common.shared.util.DisjointUnions
+import uk.gov.hmrc.common.shared.util.Errors.getOrThrowExpectedDataMissing
 
 import java.time.Clock
 import java.time.Instant

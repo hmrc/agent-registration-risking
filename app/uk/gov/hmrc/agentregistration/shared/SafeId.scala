@@ -18,7 +18,7 @@ package uk.gov.hmrc.agentregistration.shared
 
 import play.api.libs.functional.syntax.*
 import play.api.libs.json.Format
-import uk.gov.hmrc.agentregistration.shared.util.JsonFormatsFactory
+import uk.gov.hmrc.common.shared.util.JsonFormatsFactory
 
 /** SafeId (aka BusinessPartnerId in Etmp systems), is an unique identifier retrieved from the Grs that identifies the business entity being currently
   * registered.

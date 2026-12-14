@@ -25,7 +25,7 @@ import uk.gov.hmrc.agentregistration.shared.individual.IndividualSaUtr
 import uk.gov.hmrc.agentregistration.shared.individual.UserProvidedDateOfBirth
 import uk.gov.hmrc.agentregistration.shared.individual.UserProvidedNino
 import uk.gov.hmrc.agentregistration.shared.individual.UserProvidedSaUtr
-import uk.gov.hmrc.agentregistration.shared.util.JsonConfig
+import uk.gov.hmrc.common.shared.util.JsonConfig
 
 import java.time.LocalDate
 import scala.annotation.nowarn

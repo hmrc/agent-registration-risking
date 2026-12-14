@@ -16,8 +16,11 @@
 
 package uk.gov.hmrc.agentregistration.shared.util
 
+import uk.gov.hmrc.common.shared.util.EnumValues
+import uk.gov.hmrc.common.shared.util.HyphenTool
+import uk.gov.hmrc.common.shared.util.SealedObjects
 import play.api.mvc.QueryStringBindable
-import uk.gov.hmrc.agentregistration.shared.util.SafeEquals.===
+import uk.gov.hmrc.common.shared.util.SafeEquals.===
 
 import scala.reflect.ClassTag
 

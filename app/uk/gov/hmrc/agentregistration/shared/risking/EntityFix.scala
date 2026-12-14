@@ -22,7 +22,7 @@ import play.api.libs.json.OFormat
 import uk.gov.hmrc.agentregistration.shared.amls.AmlsDetails
 import uk.gov.hmrc.agentregistration.shared.risking.EntityFailure.IsAmls
 import uk.gov.hmrc.agentregistration.shared.risking.EntityFailure._3
-import uk.gov.hmrc.agentregistration.shared.util.JsonConfig
+import uk.gov.hmrc.common.shared.util.JsonConfig
 
 import scala.annotation.nowarn
 

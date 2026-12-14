@@ -2,7 +2,10 @@
 
 This service handles the risking element of an agent registration made through agent-registration-frontend.
 
+# Syncing shared files
 
+`syncSharedFilesFrom.sh <service>` copies the shared Scala packages of `<service>` to the other repos that share them.
+See [readme/syncSharedFilesFrom.md](readme/syncSharedFilesFrom.md) for usage and runnable commands.
 
 API
 ---

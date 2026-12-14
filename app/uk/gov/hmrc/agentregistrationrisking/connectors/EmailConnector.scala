@@ -17,7 +17,7 @@
 package uk.gov.hmrc.agentregistrationrisking.connectors
 
 import play.api.http.Status.ACCEPTED
-import uk.gov.hmrc.agentregistration.shared.util.Errors
+import uk.gov.hmrc.common.shared.util.Errors
 import uk.gov.hmrc.agentregistrationrisking.config.AppConfig
 import uk.gov.hmrc.agentregistrationrisking.model.SendEmailRequest
 import uk.gov.hmrc.agentregistrationrisking.util.FutureUtil.andLogOnFailure

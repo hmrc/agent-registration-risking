@@ -16,6 +16,8 @@
 
 package uk.gov.hmrc.agentregistration.shared.util
 
+import uk.gov.hmrc.common.shared.util.HyphenTool
+import uk.gov.hmrc.common.shared.util.SealedObjects
 object SealedObjectsExtensions:
 
   extension [E](e: E)

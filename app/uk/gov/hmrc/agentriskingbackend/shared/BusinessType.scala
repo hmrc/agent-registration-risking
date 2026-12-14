@@ -18,9 +18,9 @@ package uk.gov.hmrc.agentriskingbackend.shared
 
 import play.api.libs.json.Format
 import play.api.mvc.PathBindable
-import uk.gov.hmrc.agentriskingbackend.shared.util.JsonFormatsFactory
-import uk.gov.hmrc.agentriskingbackend.shared.util.PathBindableFactory
-import uk.gov.hmrc.agentriskingbackend.shared.util.SealedObjects
+import uk.gov.hmrc.common.shared.util.JsonFormatsFactory
+import uk.gov.hmrc.common.shared.util.PathBindableFactory
+import uk.gov.hmrc.common.shared.util.SealedObjects
 
 sealed trait BusinessType
 

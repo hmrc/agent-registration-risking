@@ -17,7 +17,7 @@
 package uk.gov.hmrc.agentriskingbackend.shared.companieshouse
 
 import play.api.libs.json.Format
-import uk.gov.hmrc.agentriskingbackend.shared.util.JsonFormatsFactory
+import uk.gov.hmrc.common.shared.util.JsonFormatsFactory
 
 /** Company Registration Number (Crn)
   */

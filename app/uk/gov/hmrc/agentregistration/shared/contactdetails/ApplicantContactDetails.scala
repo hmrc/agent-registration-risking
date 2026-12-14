@@ -20,7 +20,7 @@ import play.api.libs.json.Format
 import play.api.libs.json.Json
 import uk.gov.hmrc.agentregistration.shared.EmailAddress
 import uk.gov.hmrc.agentregistration.shared.TelephoneNumber
-import uk.gov.hmrc.agentregistration.shared.util.Errors.*
+import uk.gov.hmrc.common.shared.util.Errors.*
 
 final case class ApplicantContactDetails(
   applicantName: ApplicantName,

@@ -18,7 +18,7 @@ package uk.gov.hmrc.agentriskingbackend.shared.amls
 
 import play.api.libs.json.Format
 import play.api.libs.json.Json
-import uk.gov.hmrc.agentriskingbackend.shared.util.Errors.getOrThrowExpectedDataMissing
+import uk.gov.hmrc.common.shared.util.Errors.getOrThrowExpectedDataMissing
 
 final case class AmlsDetails(
   supervisoryBody: AmlsSupervisoryBodyCode,
