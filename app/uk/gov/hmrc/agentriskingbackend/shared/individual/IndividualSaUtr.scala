@@ -18,7 +18,7 @@ package uk.gov.hmrc.agentriskingbackend.shared.individual
 
 import play.api.libs.json.*
 import uk.gov.hmrc.agentriskingbackend.shared.SaUtr
-import uk.gov.hmrc.agentriskingbackend.shared.util.JsonConfig
+import uk.gov.hmrc.common.shared.util.JsonConfig
 
 import scala.annotation.nowarn
 

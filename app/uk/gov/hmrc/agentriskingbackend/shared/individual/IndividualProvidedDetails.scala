@@ -26,8 +26,8 @@ import uk.gov.hmrc.agentriskingbackend.shared.Vrn
 import ProvidedDetailsState.Finished
 import ProvidedDetailsState.Precreated
 import uk.gov.hmrc.agentriskingbackend.shared.lists.IndividualName
-import uk.gov.hmrc.agentriskingbackend.shared.util.Errors.*
-import uk.gov.hmrc.agentriskingbackend.shared.util.SafeEquals.===
+import uk.gov.hmrc.common.shared.util.Errors.*
+import uk.gov.hmrc.common.shared.util.SafeEquals.===
 
 import java.time.Instant
 
