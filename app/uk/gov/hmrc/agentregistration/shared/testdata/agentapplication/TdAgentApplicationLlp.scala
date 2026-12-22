@@ -130,6 +130,10 @@ trait TdAgentApplicationLlp { dependencies: (TdBase & TdTime & TdAgentApplicatio
       )
     ).assertDataIntegrity()
 
+    val afterAgentDetailsWithUnverifiedApplicantEmail: AgentApplicationLlp = afterAgentDetailsCompleteWithOtherAgentEmail.copy(
+      applicantContactDetails = Some(dependencies.applicantContactDetailsWithUnverifiedEmail)
+    ).assertDataIntegrity()
+
     val afterAmlsComplete: AgentApplicationLlp = afterAgentDetailsComplete.copy(
       amlsDetails = Some(dependencies.completeAmlsDetails)
     ).assertDataIntegrity()

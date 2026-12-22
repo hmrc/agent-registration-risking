@@ -18,12 +18,18 @@ package uk.gov.hmrc.agentregistration.shared.testdata.agentapplication
 
 import java.time.Duration
 import java.time.Instant
+import java.time.LocalDate
 import uk.gov.hmrc.agentregistration.shared.*
+import uk.gov.hmrc.agentregistration.shared.risking.RiskingOutcomeApplication
 import uk.gov.hmrc.agentregistration.shared.testdata.TdTime.now
+import uk.gov.hmrc.agentregistration.shared.testdata.TdTime.nowAsLocalDate
+import uk.gov.hmrc.agentregistration.shared.testdata.TdTime.zoneId
 import uk.gov.hmrc.agentregistration.shared.testdata.agentapplication.DataIntegrityAssertion.assertDataIntegrity
 import uk.gov.hmrc.agentregistration.shared.testdata.agentapplication.TdAgentApplicationTime.daysToSubmitApplication
+import uk.gov.hmrc.agentregistration.shared.testdata.agentapplication.TdAgentApplicationTime.daysToTakeCorrectiveAction
 import uk.gov.hmrc.agentregistration.shared.testdata.agentapplication.TdAgentApplicationTime.expiryReminderPeriod
 import uk.gov.hmrc.agentregistration.shared.testdata.agentapplication.TdAgentApplicationTime.postExpiryGracePeriod
+import uk.gov.hmrc.agentregistration.shared.util.InstantExtensions.toLocalDate
 import uk.gov.hmrc.common.shared.util.SafeEquals.*
 
 /** Makes any application fixture overdue, expired or due for deletion, or any of those with its emails sent:
@@ -37,6 +43,8 @@ object ExpiryTransformations:
   private val overdueBy: Duration = Duration.ofDays(7)
 
   private val postExpiryGracePeriodEndedBy: Duration = Duration.ofSeconds(60)
+
+  private val daysInRisking: Duration = Duration.ofDays(7)
 
   extension [A <: AgentApplication](agentApplication: A)
 
@@ -54,7 +62,6 @@ object ExpiryTransformations:
         )
         .assertDataIntegrity()
 
-    /** In the window `EmailServiceForExpiryReminders` queries: the deadline between now and the end of the reminder period. */
     def makeDueForExpiry: A = agentApplication.makeExpiringIn(expiryReminderPeriod)
 
     def makeExpiryReminderEmailSent: A = agentApplication
@@ -79,7 +86,6 @@ object ExpiryTransformations:
         )
         .assertDataIntegrity()
 
-    /** The reminder job ran while the deadline was still ahead, so the reminder went out the reminder period before it. */
     def makeOverdue: A =
       val overdue: A = agentApplication.makeOverdueBy(overdueBy)
       overdue
@@ -88,13 +94,12 @@ object ExpiryTransformations:
         )
         .assertDataIntegrity()
 
-    /** Overdue beyond the grace period, as found when the expiry job was first deployed. No reminder: the reminder job only picks up deadlines still ahead. */
     def makeLongOverdue: A = agentApplication.makeOverdueBy(postExpiryGracePeriod.plus(overdueBy))
 
     def makeExpired: A =
       require(
-        agentApplication.applicationExpiresAt.exists(_.isBefore(now)),
-        s"only an overdue application can be expired, and this one expires at ${agentApplication.applicationExpiresAt} which is not before ${now} - call makeOverdue first"
+        agentApplication.isOverdue,
+        s"only an overdue application can be expired, and this one is ${agentApplication.applicationState} - call makeOverdue or makeCorrectiveActionLapsed"
       )
       agentApplication
         .withTimes(
@@ -112,21 +117,11 @@ object ExpiryTransformations:
       )
       .assertDataIntegrity()
 
-    def makeDueForDeletion: A =
-      require(
-        agentApplication.applicationState === ApplicationState.Expired,
-        s"only an expired application can be due for deletion, and this one is ${agentApplication.applicationState} - call makeExpired first"
-      )
-      val expiredAt: Instant = now.minus(postExpiryGracePeriod).minus(postExpiryGracePeriodEndedBy)
-      agentApplication
-        .withTimes(
-          createdAt = expiredAt.minus(daysToSubmitApplication),
-          expiredAt = Some(expiredAt),
-          postExpiryGracePeriodEndsAt = Some(expiredAt.plus(postExpiryGracePeriod)),
-          expiryReminderEmailSentAt = agentApplication.expiryReminderEmailSentAt.map(_ => expiredAt.minus(expiryReminderPeriod)),
-          expiredEmailSentAt = agentApplication.expiredEmailSentAt.map(_ => expiredAt)
-        )
-        .assertDataIntegrity()
+    def makeDueForDeletion: A = agentApplication.withPostExpiryGracePeriodEndsAt(now.minus(postExpiryGracePeriodEndedBy))
+
+    def makeGracePeriodEndingIn(timeLeft: Duration): A =
+      require(!timeLeft.isNegative, s"`timeLeft` cannot be negative, not $timeLeft - call makeDueForDeletion")
+      agentApplication.withPostExpiryGracePeriodEndsAt(now.plus(timeLeft))
 
     def makeDeletionEmailSent: A = agentApplication
       .makeDueForDeletion
@@ -135,11 +130,78 @@ object ExpiryTransformations:
       )
       .assertDataIntegrity()
 
-    /** The cast is safe: each branch copies its matched class, preserving the input type. The compiler cannot see this because `copy` returns its own class. */
+    def makeCorrectiveActionExpiringIn(timeLeft: Duration): A =
+      require(!timeLeft.isNegative, s"`timeLeft` cannot be negative, not $timeLeft - call makeCorrectiveActionLapsed")
+      agentApplication.withCorrectiveActionExpiryDate(nowAsLocalDate.plusDays(timeLeft.toDays))
+
+    def makeCorrectiveActionReminderEmailSent: A = agentApplication
+      .makeCorrectiveActionExpiringIn(expiryReminderPeriod)
+      .withTimes(
+        expiryReminderEmailSentAt = Some(now)
+      )
+      .assertDataIntegrity()
+
+    def makeCorrectiveActionLapsed: A = agentApplication.withCorrectiveActionExpiryDate(nowAsLocalDate.minusDays(1))
+
+    private def isOverdue: Boolean =
+      agentApplication.riskingOutcomeApplication match
+        case Some(failed: RiskingOutcomeApplication.FailedFixable) =>
+          agentApplication.applicationState === ApplicationState.RiskingCompleted && failed.correctiveActionExpiryDate.isBefore(nowAsLocalDate)
+        case _ => agentApplication.applicationExpiresAt.exists(_.toLocalDate.isBefore(nowAsLocalDate))
+
+    private def withPostExpiryGracePeriodEndsAt(postExpiryGracePeriodEndsAt: Instant): A =
+      require(
+        agentApplication.applicationState === ApplicationState.Expired,
+        s"only an expired application can be due for deletion, and this one is ${agentApplication.applicationState} - call makeExpired first"
+      )
+      val expiredAt: Instant = postExpiryGracePeriodEndsAt.minus(postExpiryGracePeriod)
+      agentApplication
+        .withTimes(
+          createdAt = expiredAt.minus(daysToSubmitApplication),
+          submittedAt = agentApplication.submittedAt.map(_ => expiredAt.minus(daysToTakeCorrectiveAction).minus(daysInRisking)),
+          expiredAt = Some(expiredAt),
+          postExpiryGracePeriodEndsAt = Some(postExpiryGracePeriodEndsAt),
+          expiryReminderEmailSentAt = agentApplication.expiryReminderEmailSentAt.map(_ => expiredAt.minus(expiryReminderPeriod)),
+          expiredEmailSentAt = agentApplication.expiredEmailSentAt.map(_ => expiredAt)
+        )
+        .withRiskingOutcomeApplication(
+          agentApplication.riskingOutcomeApplication.map(_.withExpiryDate(expiredAt.toLocalDate.minusDays(1)))
+        )
+        .assertDataIntegrity()
+
+    private def withCorrectiveActionExpiryDate(correctiveActionExpiryDate: LocalDate): A =
+      require(
+        agentApplication.riskingOutcomeApplication.isDefined,
+        s"only a failed application has a corrective action expiry date, and this one is ${agentApplication.applicationState} with no risking outcome"
+      )
+      val startOfLastDay: Instant = correctiveActionExpiryDate.atStartOfDay(zoneId).toInstant
+      agentApplication
+        .withTimes(
+          createdAt = startOfLastDay.minus(daysToSubmitApplication),
+          submittedAt = agentApplication.submittedAt.map(_ => startOfLastDay.minus(daysToTakeCorrectiveAction).minus(daysInRisking)),
+          expiryReminderEmailSentAt = agentApplication.expiryReminderEmailSentAt.map(_ => startOfLastDay.minus(expiryReminderPeriod))
+        )
+        .withRiskingOutcomeApplication(agentApplication.riskingOutcomeApplication.map(_.withExpiryDate(correctiveActionExpiryDate)))
+        .assertDataIntegrity()
+
+    @SuppressWarnings(Array("org.wartremover.warts.AsInstanceOf"))
+    private def withRiskingOutcomeApplication(riskingOutcomeApplication: Option[RiskingOutcomeApplication]): A =
+      val withOutcomeChanged: AgentApplication =
+        agentApplication match
+          case a: AgentApplicationSoleTrader => a.copy(riskingOutcomeApplication = riskingOutcomeApplication)
+          case a: AgentApplicationLlp => a.copy(riskingOutcomeApplication = riskingOutcomeApplication)
+          case a: AgentApplicationLimitedCompany => a.copy(riskingOutcomeApplication = riskingOutcomeApplication)
+          case a: AgentApplicationGeneralPartnership => a.copy(riskingOutcomeApplication = riskingOutcomeApplication)
+          case a: AgentApplicationLimitedPartnership => a.copy(riskingOutcomeApplication = riskingOutcomeApplication)
+          case a: AgentApplicationScottishLimitedPartnership => a.copy(riskingOutcomeApplication = riskingOutcomeApplication)
+          case a: AgentApplicationScottishPartnership => a.copy(riskingOutcomeApplication = riskingOutcomeApplication)
+      withOutcomeChanged.asInstanceOf[A]
+
     @SuppressWarnings(Array("org.wartremover.warts.AsInstanceOf"))
     private def withTimes(
       createdAt: Instant = agentApplication.createdAt,
       applicationExpiresAt: Option[Instant] = agentApplication.applicationExpiresAt,
+      submittedAt: Option[Instant] = agentApplication.submittedAt,
       expiredAt: Option[Instant] = agentApplication.expiredAt,
       postExpiryGracePeriodEndsAt: Option[Instant] = agentApplication.postExpiryGracePeriodEndsAt,
       expiryReminderEmailSentAt: Option[Instant] = agentApplication.expiryReminderEmailSentAt,
@@ -153,6 +215,7 @@ object ExpiryTransformations:
             a.copy(
               createdAt = createdAt,
               applicationExpiresAt = applicationExpiresAt,
+              submittedAt = submittedAt,
               expiredAt = expiredAt,
               postExpiryGracePeriodEndsAt = postExpiryGracePeriodEndsAt,
               expiryReminderEmailSentAt = expiryReminderEmailSentAt,
@@ -164,6 +227,7 @@ object ExpiryTransformations:
             a.copy(
               createdAt = createdAt,
               applicationExpiresAt = applicationExpiresAt,
+              submittedAt = submittedAt,
               expiredAt = expiredAt,
               postExpiryGracePeriodEndsAt = postExpiryGracePeriodEndsAt,
               expiryReminderEmailSentAt = expiryReminderEmailSentAt,
@@ -175,6 +239,7 @@ object ExpiryTransformations:
             a.copy(
               createdAt = createdAt,
               applicationExpiresAt = applicationExpiresAt,
+              submittedAt = submittedAt,
               expiredAt = expiredAt,
               postExpiryGracePeriodEndsAt = postExpiryGracePeriodEndsAt,
               expiryReminderEmailSentAt = expiryReminderEmailSentAt,
@@ -186,6 +251,7 @@ object ExpiryTransformations:
             a.copy(
               createdAt = createdAt,
               applicationExpiresAt = applicationExpiresAt,
+              submittedAt = submittedAt,
               expiredAt = expiredAt,
               postExpiryGracePeriodEndsAt = postExpiryGracePeriodEndsAt,
               expiryReminderEmailSentAt = expiryReminderEmailSentAt,
@@ -197,6 +263,7 @@ object ExpiryTransformations:
             a.copy(
               createdAt = createdAt,
               applicationExpiresAt = applicationExpiresAt,
+              submittedAt = submittedAt,
               expiredAt = expiredAt,
               postExpiryGracePeriodEndsAt = postExpiryGracePeriodEndsAt,
               expiryReminderEmailSentAt = expiryReminderEmailSentAt,
@@ -208,6 +275,7 @@ object ExpiryTransformations:
             a.copy(
               createdAt = createdAt,
               applicationExpiresAt = applicationExpiresAt,
+              submittedAt = submittedAt,
               expiredAt = expiredAt,
               postExpiryGracePeriodEndsAt = postExpiryGracePeriodEndsAt,
               expiryReminderEmailSentAt = expiryReminderEmailSentAt,
@@ -219,6 +287,7 @@ object ExpiryTransformations:
             a.copy(
               createdAt = createdAt,
               applicationExpiresAt = applicationExpiresAt,
+              submittedAt = submittedAt,
               expiredAt = expiredAt,
               postExpiryGracePeriodEndsAt = postExpiryGracePeriodEndsAt,
               expiryReminderEmailSentAt = expiryReminderEmailSentAt,
@@ -227,3 +296,15 @@ object ExpiryTransformations:
               applicationState = applicationState
             )
       withTimesChanged.asInstanceOf[A]
+
+  extension (riskingOutcomeApplication: RiskingOutcomeApplication)
+
+    private def withExpiryDate(correctiveActionExpiryDate: LocalDate): RiskingOutcomeApplication =
+      val actualDecisionDate: LocalDate = correctiveActionExpiryDate.minusDays(daysToTakeCorrectiveAction.toDays)
+      riskingOutcomeApplication match
+        case failed: RiskingOutcomeApplication.FailedFixable =>
+          failed.copy(actualDecisionDate = actualDecisionDate, correctiveActionExpiryDate = correctiveActionExpiryDate)
+        case failed: RiskingOutcomeApplication.FailedNonFixable =>
+          failed.copy(actualDecisionDate = actualDecisionDate, correctiveActionExpiryDate = correctiveActionExpiryDate)
+        case _: RiskingOutcomeApplication.Approved =>
+          throw new IllegalArgumentException("only a failed application has a corrective action expiry date, and this one is approved")
