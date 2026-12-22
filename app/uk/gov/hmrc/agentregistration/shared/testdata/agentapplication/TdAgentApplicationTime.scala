@@ -21,7 +21,6 @@ import java.time.Instant
 import java.time.LocalDate
 import uk.gov.hmrc.agentregistration.shared.testdata.TdTime
 
-/** All three mirror production config. */
 object TdAgentApplicationTime:
 
   val expiryReminderPeriod: Duration = Duration.ofDays(10)
@@ -30,12 +29,12 @@ object TdAgentApplicationTime:
 
   val postExpiryGracePeriod: Duration = Duration.ofDays(45)
 
-/** Application timings derived from one `createdAt`. `ExpiryTransformations` calculates overdue and expired timings. */
+  val daysToTakeCorrectiveAction: Duration = Duration.ofDays(45)
+
 trait TdAgentApplicationTime { dependencies: TdTime =>
 
   export TdAgentApplicationTime.*
 
-  /** An application is created once, so this stays fixed throughout a fixture chain. */
   def createdAt: Instant = dependencies.now.minus(Duration.ofDays(10))
 
   def submittedAt: Instant = createdAt.plus(Duration.ofDays(3))
@@ -43,7 +42,6 @@ trait TdAgentApplicationTime { dependencies: TdTime =>
 
   def applicationExpiresAt: Instant = createdAt.plus(daysToSubmitApplication)
 
-  /** Set when the expiry job runs, not when the submission window ends. The grace period starts here. */
   def expiredAt: Instant = dependencies.now
   def postExpiryGracePeriodEndsAt: Instant = expiredAt.plus(postExpiryGracePeriod)
 
