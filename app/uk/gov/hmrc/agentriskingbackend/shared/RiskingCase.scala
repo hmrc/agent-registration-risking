@@ -35,6 +35,7 @@ sealed trait RiskingCase:
 
   def riskingCaseReference: RiskingCaseReference
   def arn: Arn
+  def utr: Utr
   def createdAt: Instant
   def riskingCaseState: RiskingCaseState
   def riskingSubmissionDueDate: LocalDate
@@ -44,6 +45,7 @@ sealed trait RiskingCase:
 final case class RiskingCaseSeed(
   override val riskingCaseReference: RiskingCaseReference,
   override val arn: Arn,
+  override val utr: Utr,
   override val createdAt: Instant,
   override val riskingCaseState: RiskingCaseState,
   override val riskingSubmissionDueDate: LocalDate
@@ -56,7 +58,6 @@ sealed trait RiskingCaseWithBusinessType
 extends RiskingCase:
 
   def internalUserId: InternalUserId
-  def utr: Utr
   def linkId: LinkId
   def submittedAt: Option[Instant]
   def businessType: BusinessType
